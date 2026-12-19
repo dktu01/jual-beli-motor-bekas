@@ -1,0 +1,25 @@
+name: jual_beli_motor_bekas
+description: Aplikasi dealer motor bekas untuk UAS Pemrograman Mobile.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.5
+  sqflite: ^2.4.2
+  path: ^1.9.1
+  image_picker: ^1.2.1
+  intl: ^0.20.2
+
+  material_ui: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
