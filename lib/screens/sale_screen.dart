@@ -97,7 +97,7 @@ class _SaleScreenState extends State<SaleScreen> {
       title: 'Simpan penjualan',
       message: '$name akan ditandai Terjual dengan harga ${rupiah(price)}.'
           '${buyer.isEmpty ? '' : ' Pembeli: $buyer.'} '
-          'Laba kotor unit ${rupiah(profit)} (margin ${formatPersen(margin)}%).',
+          'Laba kotor unit ${rupiah(profit)} (margin ${formatPersen(margin)}).',
       confirmLabel: 'Simpan penjualan',
     );
     if (ok != true || !mounted) return;

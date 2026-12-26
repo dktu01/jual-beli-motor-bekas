@@ -13,8 +13,9 @@ Seluruh data tersimpan lokal di perangkat (SQLite). Tidak ada backend.
 | **Mata kuliah** | Pemrograman Mobile — UAS |
 | **Judul aplikasi** | BIKELY — Dealer Motor Bekas |
 | **Repository GitHub** | <https://github.com/dktu01/jual-beli-motor-bekas> |
-| **APK release** | `build/app/outputs/flutter-apk/app-release.apk` (49,7 MB) · SHA-256 `CEFCE65FF12ACD482E3AEF34795BD7EDC4C59EE739416A4C0071CD0408A63F5F` |
-| **Video demo Loom** | *Tempel tautan video Loom di sini setelah merekam.* Naskah & panduan rekaman: [`docs/SCRIPT_DEMO_LOOM.md`](docs/SCRIPT_DEMO_LOOM.md) |
+| **APK release** | `build/app/outputs/flutter-apk/app-release.apk` (49,7 MB) · SHA-256 `408AC74E7DEF9F57E1723DFBBBC0676DBE2ECC72C6F73334D71959C6AE8967DF` |
+| **Video demo Loom** | *Tempel tautan video Loom di sini setelah merekam.* Naskah teleprompter & panduan rekaman: [`docs/SCRIPT_DEMO_LOOM.md`](docs/SCRIPT_DEMO_LOOM.md) |
+| **Panduan mencoba APK** | [`docs/ALUR_UJI_APK.md`](docs/ALUR_UJI_APK.md) — cara pasang APK + alur uji langkah demi langkah beserta hasil yang diharapkan |
 
 ## Screenshot aplikasi
 
@@ -136,7 +137,9 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 Catatan build:
 - Folder `android/` sudah tersedia di repo (tidak perlu `flutter create` lagi).
 - Build release saat ini memakai debug signing key bawaan template `android/app/build.gradle.kts` (cukup untuk UAS; ganti dengan keystore sendiri bila ingin distribusi resmi).
-- APK release final: ukuran 52.114.302 byte (49,7 MB), SHA-256 `CEFCE65FF12ACD482E3AEF34795BD7EDC4C59EE739416A4C0071CD0408A63F5F`. Salinan untuk pengumpulan juga disimpan sebagai `BIKELY.apk` di folder Downloads.
+- APK release final: ukuran 52.114.302 byte (49,7 MB), SHA-256 `408AC74E7DEF9F57E1723DFBBBC0676DBE2ECC72C6F73334D71959C6AE8967DF`. Salinan untuk pengumpulan juga disimpan sebagai `BIKELY.apk` di folder Downloads.
+
+**Mencoba APK di HP/emulator:** ikuti panduan langkah demi langkah di [`docs/ALUR_UJI_APK.md`](docs/ALUR_UJI_APK.md) — cara memasang lewat ADB atau file manager, akun & data contoh, alur uji cepat 10–15 menit, rincian hasil yang diharapkan untuk setiap fitur, daftar periksa kelulusan, dan solusi masalah umum.
 
 ## Pengujian
 
@@ -205,7 +208,8 @@ lib/
 assets/fonts/               Barlow & Barlow Condensed
 docs/
   screenshots/              9 screenshot dari APK release
-  SCRIPT_DEMO_LOOM.md       naskah video demo 3–5 menit + antisipasi tanya jawab
+  SCRIPT_DEMO_LOOM.md       naskah teleprompter video demo 3–5 menit + antisipasi tanya jawab
+  ALUR_UJI_APK.md           panduan pasang & uji manual APK langkah demi langkah
 test/                       unit test & widget test (62 pengujian)
 ```
 
@@ -225,4 +229,5 @@ test/                       unit test & widget test (62 pengujian)
 ## Video demo & tanya jawab
 
 - Naskah video Loom 3–5 menit (dengan timecode, daftar fitur wajib yang ditunjukkan, dan langkah demo “ubah satu aturan kecil lalu jalankan ulang unit test”): [`docs/SCRIPT_DEMO_LOOM.md`](docs/SCRIPT_DEMO_LOOM.md).
+- Panduan mencoba APK (instalasi ADB/HP, akun & data contoh, uji cepat, uji rinci tiap fitur, daftar periksa): [`docs/ALUR_UJI_APK.md`](docs/ALUR_UJI_APK.md).
 - Setelah merekam di Loom, tempel tautan video pada baris **Video demo Loom** di tabel Identitas di atas.
