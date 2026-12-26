@@ -9,6 +9,7 @@ import '../../widgets/app_buttons.dart';
 import '../../widgets/app_logo.dart';
 import '../../widgets/app_text_field.dart';
 import '../../widgets/auth_scaffold.dart';
+import '../../widgets/auth_switch_link.dart';
 import '../../widgets/section_header.dart';
 import '../../widgets/state_views.dart';
 
@@ -154,18 +155,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
               onPressed: _submit,
             ),
             const SizedBox(height: AppSpacing.lg),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'Sudah punya akun?',
-                  style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
-                ),
-                TextButton(
-                  onPressed: busy ? null : () => Navigator.of(context).maybePop(),
-                  child: const Text('Masuk'),
-                ),
-              ],
+            AuthSwitchLink(
+              question: 'Sudah punya akun?',
+              action: 'Masuk',
+              onPressed: busy ? null : () => Navigator.of(context).maybePop(),
             ),
           ],
         ),

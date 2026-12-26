@@ -13,7 +13,7 @@ Seluruh data tersimpan lokal di perangkat (SQLite). Tidak ada backend.
 | **Mata kuliah** | Pemrograman Mobile — UAS |
 | **Judul aplikasi** | BIKELY — Dealer Motor Bekas |
 | **Repository GitHub** | <https://github.com/dktu01/jual-beli-motor-bekas> |
-| **APK release** | `build/app/outputs/flutter-apk/app-release.apk` (49,7 MB) · SHA-256 `408AC74E7DEF9F57E1723DFBBBC0676DBE2ECC72C6F73334D71959C6AE8967DF` |
+| **APK release** | `build/app/outputs/flutter-apk/app-release.apk` (49,7 MB) · SHA-256 `FA322585926BDA6973AFEC89A9F1D4D2DB65ECAC5D2249095041A08D4CB14296` |
 | **Video demo Loom** | *Tempel tautan video Loom di sini setelah merekam.* Naskah teleprompter & panduan rekaman: [`docs/SCRIPT_DEMO_LOOM.md`](docs/SCRIPT_DEMO_LOOM.md) |
 | **Panduan mencoba APK** | [`docs/ALUR_UJI_APK.md`](docs/ALUR_UJI_APK.md) — cara pasang APK + alur uji langkah demi langkah beserta hasil yang diharapkan |
 
@@ -137,7 +137,7 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 Catatan build:
 - Folder `android/` sudah tersedia di repo (tidak perlu `flutter create` lagi).
 - Build release saat ini memakai debug signing key bawaan template `android/app/build.gradle.kts` (cukup untuk UAS; ganti dengan keystore sendiri bila ingin distribusi resmi).
-- APK release final: ukuran 52.114.302 byte (49,7 MB), SHA-256 `408AC74E7DEF9F57E1723DFBBBC0676DBE2ECC72C6F73334D71959C6AE8967DF`. Salinan untuk pengumpulan juga disimpan sebagai `BIKELY.apk` di folder Downloads.
+- APK release final: ukuran 52.114.302 byte (49,7 MB), SHA-256 `FA322585926BDA6973AFEC89A9F1D4D2DB65ECAC5D2249095041A08D4CB14296`. Salinan untuk pengumpulan juga disimpan sebagai `BIKELY.apk` di folder Downloads.
 
 **Mencoba APK di HP/emulator:** ikuti panduan langkah demi langkah di [`docs/ALUR_UJI_APK.md`](docs/ALUR_UJI_APK.md) — cara memasang lewat ADB atau file manager, akun & data contoh, alur uji cepat 10–15 menit, rincian hasil yang diharapkan untuk setiap fitur, daftar periksa kelulusan, dan solusi masalah umum.
 

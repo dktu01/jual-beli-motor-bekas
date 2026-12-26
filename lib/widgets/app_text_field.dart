@@ -94,7 +94,13 @@ class _AppTextFieldState extends State<AppTextField> {
         ),
       );
     } else if (widget.prefixIcon != null) {
-      prefixWidget = Icon(widget.prefixIcon, size: 20, color: AppColors.textSecondary);
+      // Ikon diberi inset 14dp dari tepi kiri field (cermin posisi ikon mata
+      // di sisi kanan) dan jarak 8dp sebelum teks, agar ikon tidak menempel
+      // pada garis tepi field.
+      prefixWidget = Padding(
+        padding: const EdgeInsets.only(left: 14, right: 8),
+        child: Icon(widget.prefixIcon, size: 20, color: AppColors.textSecondary),
+      );
     } else {
       prefixWidget = null;
     }

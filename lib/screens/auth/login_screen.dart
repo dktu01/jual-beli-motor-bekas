@@ -10,6 +10,7 @@ import '../../widgets/app_logo.dart';
 import '../../widgets/app_text_field.dart';
 import '../../widgets/auth_hero_card.dart';
 import '../../widgets/auth_scaffold.dart';
+import '../../widgets/auth_switch_link.dart';
 import '../../widgets/section_header.dart';
 import '../../widgets/state_views.dart';
 import 'forgot_password_screen.dart';
@@ -126,25 +127,16 @@ class _LoginScreenState extends State<LoginScreen> {
               onPressed: _submit,
             ),
             const SizedBox(height: AppSpacing.lg),
-            Wrap(
-              alignment: WrapAlignment.center,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Text(
-                  'Belum punya akun dealer?',
-                  style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
-                ),
-                TextButton(
-                  onPressed: busy
-                      ? null
-                      : () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) => const RegisterScreen(),
-                            ),
-                          ),
-                  child: const Text('Daftar dealer'),
-                ),
-              ],
+            AuthSwitchLink(
+              question: 'Belum punya akun dealer?',
+              action: 'Daftar dealer',
+              onPressed: busy
+                  ? null
+                  : () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const RegisterScreen(),
+                        ),
+                      ),
             ),
             const SizedBox(height: AppSpacing.sm),
             Center(
