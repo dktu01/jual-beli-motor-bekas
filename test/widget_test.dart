@@ -1,30 +1,78 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
+import 'package:jual_beli_motor_bekas/app/auth_gate.dart';
 import 'package:jual_beli_motor_bekas/main.dart';
+import 'package:jual_beli_motor_bekas/providers/auth_provider.dart';
+import 'package:jual_beli_motor_bekas/providers/dealer_provider.dart';
+import 'package:jual_beli_motor_bekas/theme/app_theme.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import 'helpers/fakes.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('AuthGate menampilkan login saat tamu dan memvalidasi form kosong', (tester) async {
+    tester.view.physicalSize = const Size(430, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    final auth = AuthProvider(MemoryAuthStore());
+    final dealer = DealerProvider(FakeDealerDatabase());
+    await auth.initialize();
+    await dealer.initialize();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<AuthProvider>.value(value: auth),
+          ChangeNotifierProvider<DealerProvider>.value(value: dealer),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.dark,
+          home: const AuthGate(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Masuk ke ruang kerja dealer.'), findsOneWidget);
+    expect(find.text('AKSES DEALER'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Email kerja wajib diisi.'), findsOneWidget);
+    expect(find.text('Kata sandi wajib diisi.'), findsOneWidget);
+    expect(auth.status, AuthStatus.guest);
+  });
+
+  testWidgets('DealerApp memakai tema gelap dan lokalisasi Indonesia', (tester) async {
+    tester.view.physicalSize = const Size(430, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final auth = AuthProvider(MemoryAuthStore());
+    final dealer = DealerProvider(FakeDealerDatabase());
+    await auth.initialize();
+    await dealer.initialize();
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<AuthProvider>.value(value: auth),
+          ChangeNotifierProvider<DealerProvider>.value(value: dealer),
+        ],
+        child: const DealerApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.byType(AuthGate));
+    expect(Localizations.localeOf(context), const Locale('id'));
+    expect(Theme.of(context).brightness, Brightness.dark);
+    expect(MaterialLocalizations.of(context).backButtonTooltip, 'Kembali');
+    expect(MaterialLocalizations.of(context).cancelButtonLabel, 'Batal');
+    expect(find.text('Masuk ke ruang kerja dealer.'), findsOneWidget);
   });
 }

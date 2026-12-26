@@ -1,16 +1,27 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'providers/dealer_provider.dart';
-import 'screens/home_screen.dart';
-import 'services/database_service.dart';
 
-void main() async {
+import 'app/auth_gate.dart';
+import 'providers/auth_provider.dart';
+import 'providers/dealer_provider.dart';
+import 'services/auth_service.dart';
+import 'services/database_service.dart';
+import 'theme/app_theme.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final provider = DealerProvider(DatabaseService());
-  await provider.initialize();
+  final dealerProvider = DealerProvider(DatabaseService());
+  final authProvider = AuthProvider(AuthService());
+  await Future.wait([
+    dealerProvider.initialize(),
+    authProvider.initialize(),
+  ]);
   runApp(
-    ChangeNotifierProvider.value(
-      value: provider,
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider<DealerProvider>.value(value: dealerProvider),
+        ChangeNotifierProvider<AuthProvider>.value(value: authProvider),
+      ],
       child: const DealerApp(),
     ),
   );
@@ -22,19 +33,15 @@ class DealerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Dealer Motor Bekas',
+      title: 'BIKELY',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
-        useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF5F7FA),
-        inputDecorationTheme: const InputDecorationTheme(
-          border: OutlineInputBorder(),
-          filled: true,
-          fillColor: Colors.white,
-        ),
-      ),
-      home: const HomeScreen(),
+      theme: AppTheme.dark,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.dark,
+      locale: const Locale('id'),
+      supportedLocales: const [Locale('id')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      home: const AuthGate(),
     );
   }
 }

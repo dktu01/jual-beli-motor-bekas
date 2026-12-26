@@ -45,13 +45,13 @@ class DealerProvider extends ChangeNotifier {
     await refresh();
   }
 
-  Future<String?> sellMotor(Motor motor, int salePrice) async {
+  Future<String?> sellMotor(Motor motor, int salePrice, {String note = ''}) async {
     if (!Valuation.isSaleAllowed(buyPrice: motor.buyPrice, salePrice: salePrice)) {
       return 'Harga jual minimal Rp${Valuation.minimumSalePrice(motor.buyPrice)}.';
     }
     if (motor.status != 'Tersedia') return 'Motor sudah terjual.';
     await db.addTransaction(DealerTransaction(motorId: motor.id!, type: 'Jual',
-      amount: salePrice, date: DateTime.now().toIso8601String()));
+      amount: salePrice, date: DateTime.now().toIso8601String(), note: note.trim()));
     await db.saveMotor(motor.copyWith(status: 'Terjual'));
     await refresh();
     return null;

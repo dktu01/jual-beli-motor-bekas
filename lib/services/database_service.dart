@@ -9,17 +9,29 @@ class DatabaseService {
   Future<Database> get database async {
     if (_db != null) return _db!;
     final path = p.join(await getDatabasesPath(), 'dealer_motor.db');
-    _db = await openDatabase(path, version: 1, onCreate: (db, version) async {
-      await db.execute('''CREATE TABLE motors(
+    _db = await openDatabase(
+      path,
+      version: 2,
+      onCreate: (db, version) async {
+        await db.execute('''CREATE TABLE motors(
         id INTEGER PRIMARY KEY AUTOINCREMENT, brand TEXT NOT NULL,
         type TEXT NOT NULL, year INTEGER NOT NULL, kilometers INTEGER NOT NULL,
         condition TEXT NOT NULL, new_price INTEGER NOT NULL,
-        buy_price INTEGER NOT NULL, status TEXT NOT NULL, photos TEXT NOT NULL)''');
-      await db.execute('''CREATE TABLE transactions(
+        buy_price INTEGER NOT NULL, status TEXT NOT NULL, photos TEXT NOT NULL,
+        target_price INTEGER)''');
+        await db.execute('''CREATE TABLE transactions(
         id INTEGER PRIMARY KEY AUTOINCREMENT, motor_id INTEGER NOT NULL,
         type TEXT NOT NULL, amount INTEGER NOT NULL, date TEXT NOT NULL,
         note TEXT NOT NULL, FOREIGN KEY(motor_id) REFERENCES motors(id))''');
-    });
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        // Migrasi aditif v1 -> v2: tambah kolom target harga jual (nullable).
+        // Data motor & transaksi lama tidak diubah.
+        if (oldVersion < 2) {
+          await db.execute('ALTER TABLE motors ADD COLUMN target_price INTEGER');
+        }
+      },
+    );
     return _db!;
   }
 

@@ -1,5 +1,5 @@
 name: jual_beli_motor_bekas
-description: Aplikasi dealer motor bekas untuk UAS Pemrograman Mobile.
+description: BIKELY — Used Motorcycle Dealer Management System untuk UAS Pemrograman Mobile.
 publish_to: "none"
 version: 1.0.0+1
 
@@ -14,8 +14,9 @@ dependencies:
   path: ^1.9.1
   image_picker: ^1.2.1
   intl: ^0.20.2
+  crypto: ^3.0.6
 
-  material_ui: any
+  material_ui: ^1.14.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -23,3 +24,20 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: Barlow
+      fonts:
+        - asset: assets/fonts/Barlow-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Barlow-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Barlow-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Barlow-Bold.ttf
+          weight: 700
+    - family: BarlowCondensed
+      fonts:
+        - asset: assets/fonts/BarlowCondensed-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/BarlowCondensed-Bold.ttf
+          weight: 700
