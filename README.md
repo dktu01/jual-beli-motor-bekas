@@ -228,6 +228,6 @@ test/                       unit test & widget test (62 pengujian)
 
 ## Video demo & tanya jawab
 
-- Naskah video Loom 3–5 menit (dengan timecode, daftar fitur wajib yang ditunjukkan, dan langkah demo “ubah satu aturan kecil lalu jalankan ulang unit test”): [`docs/SCRIPT_DEMO_LOOM.md`](docs/SCRIPT_DEMO_LOOM.md).
+- Naskah & ringkasan video demo Loom (timecode per chapter, alur yang direkam, angka cadangan, dan langkah demo aturan bisnis + unit test opsional): [`docs/SCRIPT_DEMO_LOOM.md`](docs/SCRIPT_DEMO_LOOM.md) · [`docs/SCRIPT_DEMO_LOOM.pdf`](docs/SCRIPT_DEMO_LOOM.pdf).
 - Panduan mencoba APK (instalasi ADB/HP, akun & data contoh, uji cepat, uji rinci tiap fitur, daftar periksa): [`docs/ALUR_UJI_APK.md`](docs/ALUR_UJI_APK.md).
-- Setelah merekam di Loom, tempel tautan video pada baris **Video demo Loom** di tabel Identitas di atas.
+- Video demo Loom (4:52) sudah tertaut pada baris **Video demo Loom** di tabel Identitas di atas; chapter dan deskripsi di Loom mengikuti alur di naskah.
