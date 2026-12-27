@@ -89,11 +89,29 @@ Semua screenshot diambil dari **APK release** yang berjalan di emulator Android 
 | ![Penjualan Baru](screenshots/07-penjualan-baru.png) | ![Riwayat Transaksi](screenshots/08-riwayat-transaksi.png) |
 | Form **Penjualan baru** untuk Honda Vario 160: harga beli `Rp15.000.000`, target `Rp17.000.000`, harga jual minimum `Rp16.500.001`; harga jual terisi dari target dan tetap boleh diubah; nama pembeli opsional disimpan sebagai catatan. | Halaman **Transaksi** dengan ringkasan total penjualan `Rp16 jt`, total pembelian `Rp49,5 jt`, laba terealisasi `Rp2,5 jt`, pencarian, filter jenis, dan daftar transaksi dikelompokkan per bulan. |
 
+| 10. Pembelian Baru (Tambah Unit) | 11. Ubah Unit |
+| :---: | :---: |
+| ![Pembelian Baru](screenshots/10-pembelian-baru.png) | ![Ubah Unit](screenshots/11-ubah-unit.png) |
+| Form **Pembelian baru** dengan data contoh Suzuki Aerox 155 (2023, 12.000 km, kondisi Baik, harga baru `Rp28.000.000`). Saat **Simpan pembelian** ditekan, unit baru berstatus `Tersedia` dan transaksi `Beli` tercatat otomatis; tersedia pula taksiran harga read-only, pilihan foto galeri, dan perlindungan draf. | Form **Ubah unit** untuk Honda Vario 160 yang sudah terisi data sebelumnya: merek Honda, tipe Vario 160, tahun 2022, 25.000 km, kondisi Baik, dan harga baru `Rp20.000.000`. |
+
+| 12. Ubah Unit — Harga & Taksiran | 13. Hapus Unit (Konfirmasi) |
+| :---: | :---: |
+| ![Ubah Unit — Harga & Taksiran](screenshots/12-ubah-unit-harga.png) | ![Hapus Unit](screenshots/13-hapus-unit.png) |
+| Bagian harga form **Ubah unit**: harga beli dealer `Rp15.000.000`, taksiran harga pasar read-only `Rp12.000.000` (tidak mengisi harga beli maupun target), pilihan foto, dan tombol **Simpan perubahan**. | Dialog konfirmasi **Hapus unit Honda Vario 160?** — unit akan dihapus dari stok, tindakan tidak dapat dibatalkan, dan tombol **Batal** tersedia. |
+
 ### C. Laporan & Fitur Tambahan
 
 | 9. Laporan Laba | Keterangan |
 | :---: | :--- |
 | ![Laporan Laba](screenshots/09-laporan-laba.png) | Halaman **Laporan laba dealer** periode **Bulan ini** — laba kotor `Rp2,5 jt` dari omzet `Rp16 jt` dan modal `Rp13,5 jt` (margin `15,6%`), KPI unit terjual, transaksi pembelian, margin rata-rata, serta grafik tren laba 6 bulan terakhir. |
+
+| 14. Form Estimasi Harga | Keterangan |
+| :---: | :--- |
+| ![Form Estimasi Harga](screenshots/14-estimasi-form.png) | Bagian input **Estimasi harga unit** (read-only): pilih unit stok (opsional) atau hitung manual, isi harga baru, tahun (1980–2026), kilometer, dan kondisi. Sebelum parameter lengkap, tampil state **Hasil estimasi belum tersedia**. |
+
+| 15. Halaman Lainnya | Keterangan |
+| :---: | :--- |
+| ![Halaman Lainnya](screenshots/15-lainnya.png) | Halaman **Lainnya** berisi ringkasan akun dealer (Admin BIKELY · BIKELY Motor) serta pintu masuk **Laporan laba**, **Estimasi harga**, **Profil admin**, **Pengaturan**, dan tombol **Keluar dari BIKELY**. |
 
 ## Cara Menjalankan
 
@@ -163,7 +181,7 @@ lib/
 assets/fonts/               Barlow & Barlow Condensed
 assets/icons/
   bikely_logo.svg           logo tanda // oranye BIKELY untuk README
-screenshots/                9 screenshot dari APK release
+screenshots/                15 screenshot dari APK release
 test/                       unit test & widget test (62 pengujian)
 ```
 
