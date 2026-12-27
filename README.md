@@ -14,7 +14,7 @@ Seluruh data tersimpan lokal di perangkat (SQLite). Tidak ada backend.
 | **Judul aplikasi** | BIKELY — Dealer Motor Bekas |
 | **Repository GitHub** | <https://github.com/dktu01/jual-beli-motor-bekas> |
 | **APK release** | `build/app/outputs/flutter-apk/app-release.apk` (49,7 MB) · SHA-256 `FA322585926BDA6973AFEC89A9F1D4D2DB65ECAC5D2249095041A08D4CB14296` |
-| **Video demo Loom** | [Demo Aplikasi BIKELY (4:52)](https://www.loom.com/share/1f2a633d624541368914b29b5d0adc8d) · Naskah teleprompter & panduan rekaman: [`docs/SCRIPT_DEMO_LOOM.md`](docs/SCRIPT_DEMO_LOOM.md) |
+| **Video demo Loom** | [Demo Aplikasi BIKELY (4:52)](https://www.loom.com/share/1f2a633d624541368914b29b5d0adc8d) |
 | **Panduan mencoba APK** | [`docs/ALUR_UJI_APK.md`](docs/ALUR_UJI_APK.md) — cara pasang APK + alur uji langkah demi langkah beserta hasil yang diharapkan |
 
 ## Screenshot aplikasi
@@ -208,7 +208,6 @@ lib/
 assets/fonts/               Barlow & Barlow Condensed
 docs/
   screenshots/              9 screenshot dari APK release
-  SCRIPT_DEMO_LOOM.md       naskah teleprompter video demo 3–5 menit + antisipasi tanya jawab
   ALUR_UJI_APK.md           panduan pasang & uji manual APK langkah demi langkah
 test/                       unit test & widget test (62 pengujian)
 ```
@@ -226,8 +225,7 @@ test/                       unit test & widget test (62 pengujian)
 - `Lainnya` dan beberapa penyesuaian visual disusun mengikuti keputusan desain yang disetujui karena frame Figma untuk bagian tersebut tidak tersedia saat implementasi.
 - `README.md` dan folder `docs/` tidak memengaruhi APK; APK release di atas adalah build final dari kode di commit terakhir.
 
-## Video demo & tanya jawab
+## Video demo
 
-- Naskah & ringkasan video demo Loom (timecode per chapter, alur yang direkam, angka cadangan, dan langkah demo aturan bisnis + unit test opsional): [`docs/SCRIPT_DEMO_LOOM.md`](docs/SCRIPT_DEMO_LOOM.md) · [`docs/SCRIPT_DEMO_LOOM.pdf`](docs/SCRIPT_DEMO_LOOM.pdf).
+- Video demo Loom (4:52) sudah tertaut pada baris **Video demo Loom** di tabel Identitas di atas.
 - Panduan mencoba APK (instalasi ADB/HP, akun & data contoh, uji cepat, uji rinci tiap fitur, daftar periksa): [`docs/ALUR_UJI_APK.md`](docs/ALUR_UJI_APK.md).
-- Video demo Loom (4:52) sudah tertaut pada baris **Video demo Loom** di tabel Identitas di atas; chapter dan deskripsi di Loom mengikuti alur di naskah.
